@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Groovy Overlay",
+  "version": "1.0",
+  "background": {
+    "service_worker": "core/api.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://streamelements.com/dashboard/mediarequest/*"],
+      "js": ["core/RecordPlayer.js", "platforms/StreamElements.js"],
+      "all_frames": true
+    }
+  ],
+  "host_permissions": ["http://localhost:3000/*"]
+}
